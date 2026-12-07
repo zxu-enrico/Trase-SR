@@ -18,9 +18,13 @@ Every condition includes the main task, request to the correct API set. Conditio
 
 ## Results
 
-Test-set API micro-F1 (%) with checkpoints selected by direct-recommendation F1 on dev. [Full metrics](results/test_metrics.json)
+Test-set API micro-F1 (%) with checkpoints selected by direct-recommendation F1 on dev.
 
 ### Direct recommendation
+
+#### Original runs
+
+[Original test metrics](results/test_metrics.json)
 
 | Dataset | A | B | C | D | E |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -28,7 +32,19 @@ Test-set API micro-F1 (%) with checkpoints selected by direct-recommendation F1 
 | APIBench-Q Java | 43.29 | **44.74** | 42.51 | 42.42 | 40.60 |
 | APIBench-Q Python | 33.66 | **38.55** | 33.87 | 34.84 | 33.28 |
 
-### Auxiliary-task evaluation
+#### Rank-128 follow-up
+
+We repeated all 15 direct-recommendation runs with the same base model, data splits, and prepared supervision. The follow-up used LoRA rank 128, alpha 256, a learning rate of `1e-4`, and eight epochs. Each cell shows test micro-F1 (%), the change from the original run in percentage points, and the epoch selected on dev. [Test metrics](results/test_metrics_rank128_8epochs.json) · [Loss and per-epoch dev scores](results/training_curves_rank128_8epochs.json) · [Reproduction commands](train/README.md#reproduce-the-rank-128-follow-up)
+
+| Dataset | A | B | C | D | E |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| ProgrammableWeb | 56.60 (−2.54), ep. 7 | 55.62 (−1.55), ep. 7 | 55.53 (−1.28), ep. 8 | **60.16 (+1.22), ep. 4** | 59.67 (+0.35), ep. 3 |
+| APIBench-Q Java | 43.18 (−0.11), ep. 6 | **43.56 (−1.17), ep. 7** | 42.22 (−0.29), ep. 6 | 42.69 (+0.27), ep. 6 | 41.73 (+1.14), ep. 7 |
+| APIBench-Q Python | 36.31 (+2.65), ep. 2 | **37.87 (−0.68), ep. 8** | 31.10 (−2.76), ep. 4 | 36.31 (+1.47), ep. 6 | 33.76 (+0.48), ep. 6 |
+
+Seven of 15 runs improved, with a mean change of −0.19 percentage points across runs. Condition D improved over its original result on all three datasets and set a new best on ProgrammableWeb. This comparison measures the combined change in LoRA rank, learning rate, and training duration.
+
+### Auxiliary-task evaluation (original runs)
 
 B/C explain and recommend APIs from the request. D/E also receive a shared base-model draft and explain their revisions.
 
@@ -40,7 +56,7 @@ B/C explain and recommend APIs from the request. D/E also receive a shared base-
 
 Direct recommendation scored higher in all 12 paired comparisons.
 
-### Best checkpoint epochs
+### Best checkpoint epochs (original runs)
 
 Built with Llama. [Download the LoRA checkpoints](https://github.com/zxu-enrico/Trase-SR/releases/tag/llama-checkpoints)
 

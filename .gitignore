@@ -2,6 +2,8 @@
 /checkpoints/
 /results/*
 !/results/test_metrics.json
+!/results/test_metrics_rank128_8epochs.json
+!/results/training_curves_rank128_8epochs.json
 *.safetensors
 *.pt
 *.pth

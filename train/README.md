@@ -21,7 +21,22 @@ python train/predict.py --dataset programmableweb --split test               # b
 
 Datasets: `programmableweb`, `apibench_java`, `apibench_python`. `--model /path/to/Llama-3.2-3B-Instruct` uses a local copy; `--limit N` uses only the first N samples, for a quick test.
 
-## Settings
+## Reproduce the rank-128 follow-up
+
+The follow-up used the prepared inputs and trainer at commit `c80c60f`. It evaluated direct recommendation with checkpoints selected by dev micro-F1. The commands below reproduce the ProgrammableWeb condition D setup. Repeat them for each dataset and condition to reproduce all 15 runs. [Test metrics](../results/test_metrics_rank128_8epochs.json) · [Training curves](../results/training_curves_rank128_8epochs.json)
+
+```bash
+python train/sft.py --dataset programmableweb --condition D \
+  --epochs 8 --lora-r 128 --lora-alpha 256 --lora-dropout 0.05 \
+  --lr 1e-4 --weight-decay 0.01 --warmup 0.05 \
+  --batch-size 8 --grad-accum 4 --max-len 1024 --explanation-tokens 384 --seed 42
+
+python train/predict.py --dataset programmableweb --condition D --split test
+```
+
+For an offline run, pass the same `--model /path/to/Llama-3.2-3B-Instruct` to both commands. Use separate checkouts when running different recipes for the same dataset and condition because they share output paths.
+
+## Trainer defaults
 
 | Setting | Value | Source |
 | --- | --- | --- |
