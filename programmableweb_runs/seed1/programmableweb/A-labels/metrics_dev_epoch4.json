@@ -1,0 +1,13 @@
+{
+  "epoch": 4,
+  "samples": 576,
+  "precision": 0.5458333333333333,
+  "recall": 0.6232159847764034,
+  "f1": 0.5819635717458908,
+  "macro_f1": 0.6780874292653518,
+  "exact": 0.4583333333333333,
+  "wrong_in_catalog": 468,
+  "wrong_not_in_catalog": 77,
+  "missed": 396,
+  "truncated": 3
+}
